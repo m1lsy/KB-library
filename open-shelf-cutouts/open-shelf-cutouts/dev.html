@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Shelf Cut-outs</title>
+<meta name="claude:search" content="An interactive map of a public library collection. Visitors drag and zoom across a large paper-textured canvas of books, events, workshops, spaces and topics, tap any card to open an information panel, and follow links to related resources. Warm cream, muted green and terracotta with serif headings. Also known as a library discovery map or exploratory catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+</head>
+<body>
+<div id="root"></div>
+<script>
+fetch('js/app.tsx').then(r => r.text()).then(src => {
+  var code = Babel.transform(src, { filename: 'app.tsx', presets: [['typescript', { isTSX: true, allExtensions: true }], 'react'] }).code;
+  var s = document.createElement('script'); s.textContent = code; document.body.appendChild(s);
+}).catch(function (e) { document.getElementById('root').textContent = 'Could not start: ' + e.message + ' (serve this folder over http, see README)'; });
+</script>
+</body>
+</html>
